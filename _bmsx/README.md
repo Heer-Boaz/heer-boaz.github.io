@@ -30,12 +30,12 @@ or Azure access. Unselected players are copied from the production snapshot.
 
 Run `npm ci && npm pack --pack-destination /tmp` in this directory. The web
 player is bundled: consumers download only the publisher. The lockfile pins
-the SDK URL and integrity; the manifest names the bundled package version.
+the player URL and integrity; the manifest names the bundled package version.
 To refresh it without leaving a remote dependency in the published manifest:
 
 ```sh
-npm install --save-bundle "$WEB_KIT_URL"  # commit-suffixed bmsx-web URL
-npm pkg set dependencies.bmsx-web=0.0.0
+npm install --save-bundle "$PLAYER_URL"  # commit-suffixed bmsx-player URL
+npm pkg set dependencies.bmsx-player=0.0.0
 npm install --package-lock-only
 ```
 

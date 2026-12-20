@@ -14,10 +14,10 @@
 	"engines": {
 		"node": ">=22.5"
 	},
-	"bundleDependencies": [
-		"bmsx-web"
-	],
 	"dependencies": {
-		"bmsx-web": "0.0.0"
-	}
+		"bmsx-player": "0.0.0"
+	},
+	"bundleDependencies": [
+		"bmsx-player"
+	]
 }

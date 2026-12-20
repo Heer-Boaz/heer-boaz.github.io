@@ -1,7 +1,7 @@
 import { copyFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { buildBrowserSite } from 'bmsx-web';
+import { buildBrowserSite } from 'bmsx-player';
 import { pushPagesMedia } from './pages_media.mjs';
 
 const [site, previous, selection, pages] = process.argv.slice(2);
