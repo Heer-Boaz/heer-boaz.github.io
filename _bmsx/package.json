@@ -1,0 +1,23 @@
+{
+	"name": "boaz-deploy",
+	"version": "0.0.0",
+	"private": true,
+	"bin": {
+		"boaz-deploy": "./deploy.sh"
+	},
+	"files": [
+		"deploy.sh",
+		"publish.mjs",
+		"pages_media.mjs",
+		"staticwebapp.config.json"
+	],
+	"engines": {
+		"node": ">=22.5"
+	},
+	"bundleDependencies": [
+		"bmsx-web"
+	],
+	"dependencies": {
+		"bmsx-web": "https://github.com/Heer-Boaz/BMSX/releases/download/dev/bmsx-web-4fa814053.tgz"
+	}
+}

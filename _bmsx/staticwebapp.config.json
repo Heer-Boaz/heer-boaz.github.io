@@ -1,0 +1,16 @@
+{
+	"routes": [
+		{ "route": "/ios/index.html", "redirect": "/nemesis_s/ios/", "statusCode": 302 },
+		{ "route": "/ios/auto/index.html", "redirect": "/nemesis_s/ios/", "statusCode": 302 },
+		{ "route": "/ios/webgpu/index.html", "redirect": "/nemesis_s/ios/", "statusCode": 302 },
+		{ "route": "/ios/webgl2/index.html", "redirect": "/nemesis_s/ios/", "statusCode": 302 }
+	],
+	"globalHeaders": {
+		"Cross-Origin-Opener-Policy": "same-origin",
+		"Cross-Origin-Embedder-Policy": "require-corp"
+	},
+	"mimeTypes": {
+		".webmanifest": "application/manifest+json"
+	},
+	"trailingSlash": "auto"
+}

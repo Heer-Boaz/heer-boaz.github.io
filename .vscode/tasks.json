@@ -1,0 +1,23 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "DEPLOY · Azure Static Web Apps (production)",
+			"detail": "Publish exported Release carts, by their ROM paths, to bmsx.boazpatel.com and keep all other games online.",
+			"type": "process",
+			"command": "bash",
+			"args": ["_bmsx/deploy.sh", "${input:azureCarts}"],
+			"options": { "env": { "BMSX_PAGES_DIR": "${workspaceFolder}" } },
+			"problemMatcher": [],
+			"icon": { "id": "cloud-upload", "color": "terminal.ansiRed" },
+			"presentation": { "reveal": "always", "clear": true, "group": "DEPLOY" }
+		}
+	],
+	"inputs": [
+		{
+			"id": "azureCarts",
+			"type": "promptString",
+			"description": "Azure production: exported Release cart ROM paths to add or update, comma-separated (others stay online)"
+		}
+	]
+}
