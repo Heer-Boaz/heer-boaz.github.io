@@ -84,3 +84,4 @@ mv -T azure "$hosting/production-$after"
 echo "$after $digest" > site.sha256
 mv site.sha256 "$receipt"
 rm -rf -- "$previous"
+node "$here/prune_media.mjs" "$pages" "$hosting/production-$after"

@@ -9,6 +9,7 @@
 		"deploy.sh",
 		"publish.mjs",
 		"pages_media.mjs",
+		"prune_media.mjs",
 		"staticwebapp.config.json"
 	],
 	"engines": {

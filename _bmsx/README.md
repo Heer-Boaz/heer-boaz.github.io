@@ -28,7 +28,8 @@ or Azure access. Unselected games stay as they are in the production snapshot.
   moving machines. A stale snapshot blocks publishing.
 - Real deployments require Azure CLI login and a writable GitHub Pages checkout
   on main at `~/heer-boaz.github.io` (or `BMSX_PAGES_DIR`). Only selected ROMs
-  get committed to Pages. The site with the emulator and the BIOS goes to Azure.
+  get committed to Pages, and ROMs no published game uses any more are removed
+  there. The site with the emulator and the BIOS goes to Azure.
 - To use the VS Code task in this repository, first run `npm ci` in `_bmsx/`.
 
 ## Packaging
