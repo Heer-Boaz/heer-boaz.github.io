@@ -4,8 +4,8 @@ set -euo pipefail
 dry=false
 if [[ ${1-} == --dry-run ]]; then dry=true; shift; fi
 if [[ ${1-} == --help || $# != 1 || -z $1 ]]; then
-    echo 'Usage: boaz-deploy [--dry-run] dist/<cart>.rom[,<other>.rom,...]'
-    echo 'Publishes exported Release cartridges to https://bmsx.boazpatel.com/'
+    echo 'Usage: boaz-deploy [--dry-run] <dist/<cart>.rom[,<other>.rom,...] | --runtime-only>'
+    echo 'Publishes exported Release cartridges, or only the emulator, to https://bmsx.boazpatel.com/'
     [[ ${1-} == --help ]] && exit 0
     exit 2
 fi
@@ -29,6 +29,9 @@ site_digest() {
     (cd "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
 }
 
+roms=$1
+if [[ $roms == --runtime-only ]]; then roms=; fi
+
 if [[ ! -f "$receipt" ]]; then
     echo "Restore the production snapshot and its receipt in $hosting before publishing." >&2
     exit 1
@@ -45,7 +48,7 @@ fi
 release=$(mktemp -d "$hosting/release-XXXXXXXX")
 trap 'rm -rf -- "$release"' EXIT
 if $dry; then
-    node "$here/publish.mjs" "$release/azure" "$previous" "$1"
+    node "$here/publish.mjs" "$release/azure" "$previous" "$roms"
     exit
 fi
 if [[ "$(production_version)" != "$before" ]]; then
@@ -53,7 +56,7 @@ if [[ "$(production_version)" != "$before" ]]; then
     exit 1
 fi
 pages=$(git -C "${BMSX_PAGES_DIR:-$HOME/heer-boaz.github.io}" rev-parse --show-toplevel)
-node "$here/publish.mjs" "$release/azure" "$previous" "$1" "$pages"
+node "$here/publish.mjs" "$release/azure" "$previous" "$roms" "$pages"
 # StaticSitesClient must run outside the uploaded directory.
 cd "$release"
 

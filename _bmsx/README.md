@@ -11,19 +11,24 @@ From a cart project on Linux/WSL:
 npm run build
 npx boaz-deploy --dry-run dist/mycart.rom
 npx boaz-deploy dist/mycart.rom
+npx boaz-deploy --runtime-only
 ```
 
-The last command publishes to **production**. Pass multiple ROMs as one
+The last two publish to **production**. All games share the emulator and the
+BIOS at the site's root: `--runtime-only` replaces only the emulator, for all
+games, and needs no ROM. A cart runs only on the BIOS it was built against, and
+the BIOS beside the first ROM becomes the site's, so a new BIOS needs all games
+rebuilt and published together. Pass multiple ROMs as one
 comma-separated argument. Leave each ROM beside its `.d/` and `system/`
 directories. The dry run stages the site and media locally with no Git push
-or Azure access. Unselected players are copied from the production snapshot.
+or Azure access. Unselected games stay as they are in the production snapshot.
 
 - Keep the production snapshot and its receipt together under
   `${XDG_STATE_HOME:-$HOME/.local/state}/boaz-bmsx/`. Copy this directory when
   moving machines. A stale snapshot blocks publishing.
 - Real deployments require Azure CLI login and a writable GitHub Pages checkout
   on main at `~/heer-boaz.github.io` (or `BMSX_PAGES_DIR`). Only selected ROMs
-  and their BIOS get committed to Pages. The complete player site goes to Azure.
+  get committed to Pages. The site with the emulator and the BIOS goes to Azure.
 - To use the VS Code task in this repository, first run `npm ci` in `_bmsx/`.
 
 ## Packaging

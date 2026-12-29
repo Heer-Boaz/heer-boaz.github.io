@@ -17,7 +17,7 @@
 		{
 			"id": "azureCarts",
 			"type": "promptString",
-			"description": "Azure production: exported Release cart ROM paths to add or update, comma-separated (others stay online)"
+			"description": "Azure production: exported Release cart ROM paths to add or update, comma-separated (others stay online), or --runtime-only for just the emulator"
 		}
 	]
 }

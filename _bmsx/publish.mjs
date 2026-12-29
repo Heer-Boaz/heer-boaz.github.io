@@ -5,7 +5,8 @@ import { buildBrowserSite } from 'bmsx-player';
 import { pushPagesMedia } from './pages_media.mjs';
 
 const [site, previous, selection, pages] = process.argv.slice(2);
-const roms = selection.split(',');
+// Without cartridges, only the emulator is replaced.
+const roms = selection ? selection.split(',') : [];
 if (roms.some(rom => !/(^|\/)[a-z0-9_-]+\.rom$/.test(rom))) {
 	throw new Error('Expected comma-separated exported Release cart ROMs named [a-z0-9_-].rom.');
 }
@@ -25,7 +26,7 @@ if (!pages) {
 	process.exit(0);
 }
 
-console.log('GitHub Pages:', pushPagesMedia(pages, files));
+if (files.length) console.log('GitHub Pages:', pushPagesMedia(pages, files));
 // A successful push does not mean Pages serves the new paths yet.
 const deadline = Date.now() + 300_000;
 await Promise.all(urls.map(async url => {
