@@ -1,6 +1,6 @@
 # Publish to bmsx.boazpatel.com
 
-Install the **commit-suffixed** `boaz-deploy` tarball from this repository's
+Install the `boaz-deploy.tgz` tarball from this repository's
 [dev release](https://github.com/Heer-Boaz/heer-boaz.github.io/releases/tag/dev)
 as a cart's dev dependency. The tarball includes the BMSX web player. No BMSX
 checkout or TypeScript loader is involved.
@@ -30,21 +30,15 @@ or Azure access. Unselected games stay as they are in the production snapshot.
   on main at `~/heer-boaz.github.io` (or `BMSX_PAGES_DIR`). Only selected ROMs
   get committed to Pages, and ROMs no published game uses any more are removed
   there. The site with the emulator and the BIOS goes to Azure.
-- To use the VS Code task in this repository, first run `npm ci` in `_bmsx/`.
 
-## Packaging
-
-Run `npm ci && npm pack --pack-destination /tmp` in this directory. The web
-player is bundled: consumers download only the publisher. The lockfile pins
-the player URL and integrity; the manifest names the bundled package version.
-To refresh it without leaving a remote dependency in the published manifest:
+## A new emulator
 
 ```sh
-npm install --save-bundle "$PLAYER_URL"  # commit-suffixed bmsx-player URL
-npm pkg set dependencies.bmsx-player=0.0.0
-npm install --package-lock-only
+_bmsx/release.sh
 ```
 
-Commit the lockfile. For the dev release, upload `boaz-deploy.tgz` for trials
-and keep the commit-suffixed files used by cart lockfiles immutable. No
-credentials or local hosting data belong here.
+This builds the web player of the BMSX checkout at `~/BMSX` (or `BMSX_DIR`),
+publishes it for all games, and replaces `boaz-deploy.tgz` in the dev release
+with one that has this player. Run it once before using the VS Code task in this
+repository. It needs the GitHub CLI login. No credentials or local hosting data
+belong here.
