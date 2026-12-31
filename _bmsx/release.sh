@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# Publishes the emulator of the BMSX checkout: on the site, and in boaz-deploy.tgz.
+# Publishes the emulator of the BMSX dev release: on the site, and in boaz-deploy.tgz.
 set -euo pipefail
 cd "$(dirname "$(realpath "$0")")"
-bmsx=${BMSX_DIR:-$HOME/BMSX}
 
-npm --prefix "$bmsx" run -s build:product -- --target player
-npm install --no-save "$bmsx/dist/release/bmsx-player-0.0.0.tgz"
+npm install --no-save --prefer-online https://github.com/Heer-Boaz/BMSX/releases/download/dev/bmsx-player.tgz
 bash deploy.sh --runtime-only
 
 package=$(mktemp -d)

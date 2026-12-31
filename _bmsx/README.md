@@ -37,8 +37,10 @@ or Azure access. Unselected games stay as they are in the production snapshot.
 _bmsx/release.sh
 ```
 
-This builds the web player of the BMSX checkout at `~/BMSX` (or `BMSX_DIR`),
-publishes it for all games, and replaces `boaz-deploy.tgz` in the dev release
-with one that has this player. Run it once before using the VS Code task in this
+This takes the web player from the BMSX
+[dev release](https://github.com/Heer-Boaz/BMSX/releases/tag/dev), publishes it
+for all games, and replaces `boaz-deploy.tgz` in the dev release here with one
+that has this player. After a push to BMSX, wait until its **Development kit**
+workflow is done. Run the script once before using the VS Code task in this
 repository. It needs the GitHub CLI login. No credentials or local hosting data
 belong here.
