@@ -1,0 +1,14 @@
+{
+	"name": "boaz-signal",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"start": "node server.mjs"
+	},
+	"dependencies": {
+		"ws": "^8.22.0"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}

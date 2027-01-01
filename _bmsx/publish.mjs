@@ -16,7 +16,12 @@ const { files, urls } = await buildBrowserSite(site, roms, {
 	media: {
 		directory: join(pages ?? dirname(site), 'bmsx-media'),
 		base: new URL('https://heer-boaz.github.io/bmsx-media/'),
+	},	// Where the players of the site find each other: signal/, published by deploy_signal.sh.
+	netplay: {
+		signal: 'wss://boaz-bmsx-signal.azurewebsites.net',
+		iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
 	},
+
 });
 await copyFile(join(import.meta.dirname, 'staticwebapp.config.json'), join(site, 'staticwebapp.config.json'));
 
